@@ -24,7 +24,9 @@
   letter-spacing: 0.06em;
 }
 
-.footer-cta h2 {
+.footer-cta-title,
+.footer-cta .heading-2 {
+  display: block;
   margin: 0 0 0.65rem;
   font-size: clamp(1.5rem, 4vw, 2.1rem);
   line-height: 1.25;
@@ -191,7 +193,8 @@
   min-width: 0;
 }
 
-.footer-group h2 {
+.footer-group > .heading-2 {
+  display: block;
   margin: 0 0 0.65rem;
   font-size: 0.78rem;
   font-weight: 700;
@@ -252,8 +255,8 @@
 }
 
 .footer-social .tiktok {
-  background: #111;
-  border: 1px solid #526078;
+  color: #111;
+  background: #fff;
 }
 
 .footer-social .social:hover {
