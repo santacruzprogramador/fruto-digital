@@ -24,11 +24,12 @@
   letter-spacing: 0.06em;
 }
 
-.footer-cta-title,
-.footer-cta .heading-2 {
+.footer-cta-title {
   display: block;
   margin: 0 0 0.65rem;
+  color: var(--gold-titles, #f59e0b);
   font-size: clamp(1.5rem, 4vw, 2.1rem);
+  font-weight: 700;
   line-height: 1.25;
 }
 
@@ -193,9 +194,10 @@
   min-width: 0;
 }
 
-.footer-group > .heading-2 {
+.footer-group-title {
   display: block;
   margin: 0 0 0.65rem;
+  color: var(--gold-titles, #f59e0b);
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
