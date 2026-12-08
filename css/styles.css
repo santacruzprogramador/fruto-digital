@@ -109,7 +109,7 @@ img {
 /* Escala reutilizable para títulos */
 .heading-1 {
   color: var(--gold-titles);
-  font-size: 2.3rem;
+  font-size: 1.9rem;
   font-weight: 800;
   line-height: 1.3;
   letter-spacing: -0.02em;
@@ -149,16 +149,17 @@ html {
 }
 
 /* Separación y ajuste automático para las secciones */
-main section:not(.faq-group) {
+.snap-section:not(.faq-group) {
   scroll-snap-align: start;
-  padding-block: 5rem;
+ /*  padding-block: 5rem; */
   border-bottom: 1px solid rgba(156, 163, 175, 0.2);
+/*   padding-block: 3rem; */
 }
 
-/* Ajustes para móviles */
-@media (max-width: 767px) {
-  main section:not(.faq-group) {
-    padding-block: 3rem;
+/* Ajustes para tablet y escritorio */
+@media (min-width: 768px) {
+  .snap-section:not(.faq-group) {
+    padding-block: 80px;
   }
 }
 

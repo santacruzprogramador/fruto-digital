@@ -230,7 +230,7 @@
 
 /* Tablet y escritorio */
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .navbar {
     position: fixed;
     top: 0;

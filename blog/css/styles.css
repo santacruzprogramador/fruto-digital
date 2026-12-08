@@ -1,7 +1,8 @@
 /* CSS organizado por bloques/secciones del HTML. */
-/* Blog — SD Soluciones Digitales · Tema oscuro · Mobile-first + Flexbox */
+/* Blog — Fruto Digital · Tema oscuro · Mobile-first + Flexbox */
 
 
+/* #region blog/globales/variables-reset */
 /* =========================
    VARIABLES / RESET / GLOBAL
    ========================= */
@@ -89,6 +90,9 @@ body {
   background-color: var(--bg-dark);
 }
 
+/* #endregion blog/globales/variables-reset */
+
+/* #region blog/articulo/estilos-compartidos */
 /* Ajustes compartidos por las páginas de lectura de artículos */
 .article-page {
   color: var(--blog-text);
@@ -137,6 +141,9 @@ section {
   :root { --max-width: 1380px; }
 }
 
+/* #endregion blog/articulo/estilos-compartidos */
+
+/* #region blog/articulo/hero */
 /* =========================
    CABECERA (HERO) SECTION
    ========================= */
@@ -236,6 +243,9 @@ section {
   }
 }
 
+/* #endregion blog/articulo/hero */
+
+/* #region blog/articulo/distribucion */
 /* =========================
    CONTENT LAYOUT (MOBILE FIRST FLEXBOX)
    Order in Mobile: ÍNDICE -> ARTÍCULO -> COMPARTIR
@@ -245,9 +255,10 @@ section {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 1.5rem 1rem;
+  padding: 0.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 /* CONTENT LAYOUT — 768px */
@@ -270,31 +281,70 @@ section {
   }
 }
 
+
+
 /* CONTENT LAYOUT — 1440px */
 @media (min-width: 1440px) {
   /* Sin cambios específicos en este breakpoint. */
 }
 
+/* #endregion blog/articulo/distribucion */
+
+/* #region blog/articulo/indice */
 /* =========================
    ÍNDICE / SIDEBAR IZQUIERDA
    ========================= */
 
 .sidebar-index {
+  position: sticky;
+  top: var(--header-height);
+  top: 0;
+  z-index: 10;
   background-color: var(--blog-surface);
   border: 1px solid var(--blog-border);
   border-radius: var(--radius);
-  padding: 1.5rem;
+  padding: 1rem;
   box-shadow: var(--shadow-sm);
   order: 1; /* Mobile order */
 }
 
-.sidebar-index h3 {
+.sidebar-index nav {
+  max-height: min(50vh, 24rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.index-disclosure {
+  width: 100%;
+}
+
+.index-summary {
   color: var(--gold-titles);
   font-size: 1.15rem;
-  margin-bottom: 1rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.index-summary::-webkit-details-marker {
+  display: none;
+}
+
+.index-summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.index-disclosure[open] .index-summary {
+  margin-bottom: 1rem;
+}
+
+.index-disclosure[open] .index-summary::after {
+  content: "−";
 }
 
 .sidebar-index ul {
@@ -302,6 +352,8 @@ section {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  margin: 0;
+  padding: 0;
 }
 
 .sidebar-index a {
@@ -330,9 +382,15 @@ section {
 @media (min-width: 1024px) {
   .sidebar-index {
     flex: 0 0 260px;
-    position: sticky;
     top: calc(var(--header-height) + 1.5rem);
+    max-height: calc(100vh - var(--header-height) - 3rem);
+    overflow-y: auto;
     order: 1;
+  }
+
+  .sidebar-index nav {
+    max-height: none;
+    overflow: visible;
   }
 }
 
@@ -343,6 +401,9 @@ section {
   }
 }
 
+/* #endregion blog/articulo/indice */
+
+/* #region blog/articulo/contenido */
 /* =========================
    ARTÍCULO PRINCIPAL
    ========================= */
@@ -357,8 +418,39 @@ section {
   flex: 1;
 }
 
+.article-content-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  order: 2;
+  min-width: 0;
+}
+
 .article-section {
   margin-bottom: 2.5rem;
+  /* scroll-margin-top: calc(var(--header-height) + 5rem); */
+}
+
+.article-answer {
+  padding: 0;
+  margin-bottom: 2.5rem;
+  padding-top: 5rem;
+}
+
+.article-answer p {
+  color: var(--blog-text);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.article-answer ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0;
+  padding-inline-start: 1.5rem;
+  color: var(--blog-text);
 }
 
 .article-section:last-child {
@@ -379,6 +471,31 @@ section {
   margin-bottom: 1rem;
   font-size: 1.05rem;
   line-height: 1.7;
+}
+
+.main-article ol {
+  padding-inline-start: 1.5rem;
+}
+
+.main-article ol > li {
+  text-align: start;
+}
+
+.main-article figure {
+  margin: 1.5rem 0;
+}
+
+.main-article figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.article-content-column .main-article li > figure {
+  width: calc(100% + 4.5rem);
+  max-width: calc(100vw - 2rem);
+  margin-left: -3rem;
 }
 
 .article-code-snippet {
@@ -443,8 +560,17 @@ section {
 @media (min-width: 1024px) {
   .main-article {
     flex: 1;
-    padding: 2.5rem;
+    padding: 1rem;
     order: 2;
+  }
+
+  .article-content-column {
+    flex: 1 1 0;
+  }
+
+  .article-content-column .main-article li > figure {
+    width: calc(100% + 1.5rem);
+    margin-left: -1.5rem;
   }
 }
 
@@ -455,6 +581,9 @@ section {
   }
 }
 
+/* #endregion blog/articulo/contenido */
+
+/* #region blog/articulo/compartir */
 /* =========================
    COMPARTIR
    ========================= */
@@ -513,20 +642,22 @@ section {
 /* COMPARTIR — 1024px */
 @media (min-width: 1024px) {
   .sidebar-share {
-    flex: 0 0 220px;
-    position: sticky;
-    top: calc(var(--header-height) + 1.5rem);
-    order: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    text-align: left;
+  }
+
+  .sidebar-share h3 {
+    margin-bottom: 0;
   }
 }
 
-/* COMPARTIR — 1440px */
-@media (min-width: 1440px) {
-  .sidebar-share {
-    flex: 0 0 260px;
-  }
-}
+/* #endregion blog/articulo/compartir */
 
+/* #region blog/articulo/cta */
 .cta-section {
   background: linear-gradient(135deg, var(--secondary-color), var(--bg-header-footer));
   border: 1px solid var(--blog-border);
@@ -594,6 +725,9 @@ section {
 
 /* CTA */
 
+/* #endregion blog/articulo/cta */
+
+/* #region blog/componentes-compartidos */
 /* =========================
    PORTADA DEL BLOG Y COMPONENTES COMPARTIDOS
    ========================= */
@@ -653,6 +787,9 @@ section {
 }
 
 
+/* #endregion blog/componentes-compartidos */
+
+/* #region blog/portada/hero */
 /* =========================
    HERO
    ========================= */
@@ -769,11 +906,15 @@ section {
 }
 
 
+
+/* #endregion blog/portada/hero */
+
+/* #region blog/portada/descripcion */
 /* ========================================
    1. DESCRIPCIÓN DEL BLOG
 ======================================== */
 
-body main section.blog-description {
+.blog-description {
   position: relative;
   isolation: isolate;
   display: flex;
@@ -792,7 +933,7 @@ body main section.blog-description {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
 }
 
-body main section.blog-description::before {
+.blog-description::before {
   position: absolute;
   z-index: -1;
   inset: 0 auto 0 0;
@@ -823,7 +964,7 @@ body main section.blog-description::before {
 }
 
 @media (min-width: 768px) {
-  body main section.blog-description {
+  .blog-description {
     gap: 1.125rem;
     margin-block: 2rem;
     padding: 2.25rem 2.5rem;
@@ -831,12 +972,15 @@ body main section.blog-description::before {
 }
 
 @media (min-width: 1024px) {
-  body main section.blog-description {
+  .blog-description {
     margin-block: 2.5rem;
     padding: 2.75rem 3rem;
   }
 }
 
+/* #endregion blog/portada/descripcion */
+
+/* #region blog/portada/articulo-destacado */
 /* ========================================
    2. ARTÍCULO DESTACADO
 ======================================== */
@@ -912,6 +1056,9 @@ body main section.blog-description::before {
 }
 
 
+/* #endregion blog/portada/articulo-destacado */
+
+/* #region blog/portada/temas-para-resolver */
 /* =========================
    ¿QUÉ QUERÉS RESOLVER HOY?
    ========================= */
@@ -976,6 +1123,9 @@ body main section.blog-description::before {
 }
 
 
+/* #endregion blog/portada/temas-para-resolver */
+
+/* #region blog/portada/explorar-temas */
 /* =========================
    EXPLORÁ POR TEMA
    ========================= */
@@ -1015,6 +1165,9 @@ body main section.blog-description::before {
 }
 
 
+/* #endregion blog/portada/explorar-temas */
+
+/* #region blog/portada/ultimos-articulos */
 /* =========================
    ÚLTIMOS ARTÍCULOS
    ========================= */
@@ -1241,6 +1394,11 @@ body main section.blog-description::before {
   }
 }
 
+/* #endregion blog/portada/ultimos-articulos */
+
+/* #region blog/portada/cta-contacto */
 /* =========================
    CTA / CONTACTO
    ========================= */
+/* #endregion blog/portada/cta-contacto */
+

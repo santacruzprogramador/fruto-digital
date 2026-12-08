@@ -169,7 +169,7 @@
 
     <!-- HERO -->
     <section
-      class="article-hero"
+      class="article-hero snap-section"
       aria-labelledby="titulo-articulo"
     >
       <img
@@ -200,61 +200,57 @@
 
       <!-- ÍNDICE -->
       <aside class="sidebar-index">
-
-        <h2>
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-          Índice
-        </h2>
-
-        <nav aria-label="Índice del artículo">
-
-          <ul>
-            <li>
-              <a href="#como-saber" title="1. C&#243;mo saber si tu p&#225;gina web est&#225; indexada">
-                1. Cómo saber si tu página web está indexada
-              </a>
-            </li>
-
-            <li>
-              <a href="#por-que-no-aparece" title="2. Por qu&#233; tu p&#225;gina web puede no aparecer en Google">
-                2. Por qué tu página web puede no aparecer en Google
-              </a>
-            </li>
-
-            <li>
-              <a href="#como-indexar" title="3. C&#243;mo solicitar la indexaci&#243;n de tu p&#225;gina">
-                3. Cómo solicitar la indexación de tu página
-              </a>
-            </li>
-
-            <li>
-              <a href="#aparecer-sostenible" title="4. C&#243;mo mejorar las posibilidades de aparecer en Google">
-                4. Cómo mejorar las posibilidades de aparecer en Google
-              </a>
-            </li>
-
-            <li>
-              <a href="#si-sigue-sin-aparecer" title="5. Qu&#233; hacer si sigue sin aparecer">
-                5. Qué hacer si sigue sin aparecer
-              </a>
-            </li>
-
-            <li>
-              <a href="#resumen" title="6. Resumen r&#225;pido">
-                6. Resumen rápido
-              </a>
-            </li>
-          </ul>
-
-        </nav>
-
+        <details class="index-disclosure" open>
+          <summary class="index-summary">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <span>Índice del artículo</span>
+          </summary>
+          <nav aria-label="Secciones del artículo">
+            <ul>
+              <li>
+                <a href="#como-saber" title="1. C&#243;mo saber si tu p&#225;gina web est&#225; indexada">
+                  1. Cómo saber si tu página web está indexada
+                </a>
+              </li>
+              <li>
+                <a href="#por-que-no-aparece" title="2. Por qu&#233; tu p&#225;gina web puede no aparecer en Google">
+                  2. Por qué tu página web puede no aparecer en Google
+                </a>
+              </li>
+              <li>
+                <a href="#como-indexar" title="3. C&#243;mo solicitar la indexaci&#243;n de tu p&#225;gina">
+                  3. Cómo solicitar la indexación de tu página
+                </a>
+              </li>
+              <li>
+                <a href="#aparecer-sostenible" title="4. C&#243;mo mejorar las posibilidades de aparecer en Google">
+                  4. Cómo mejorar las posibilidades de aparecer en Google
+                </a>
+              </li>
+              <li>
+                <a href="#si-sigue-sin-aparecer" title="5. Qu&#233; hacer si sigue sin aparecer">
+                  5. Qué hacer si sigue sin aparecer
+                </a>
+              </li>
+              <li>
+                <a href="#resumen" title="6. Resumen r&#225;pido">
+                  6. Resumen rápido
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </details>
       </aside>
+
+      <div class="article-content-column">
 
       <!-- ARTÍCULO -->
       <article class="main-article">
 
         <!-- INTRODUCCIÓN -->
-        <section class="article-section">
+        <section class="article-section snap-section">
 
           <p>
             Muchas personas publican su página web y luego ven que no aparece
@@ -278,7 +274,7 @@
         <!-- H2 1 -->
         <section
           id="como-saber"
-          class="article-section"
+          class="article-section snap-section"
         >
 
           <h2>
@@ -354,7 +350,7 @@
         <!-- H2 2 -->
         <section
           id="por-que-no-aparece"
-          class="article-section"
+          class="article-section snap-section"
         >
 
           <h2>
@@ -446,7 +442,7 @@
         <!-- H2 3 -->
         <section
           id="como-indexar"
-          class="article-section"
+          class="article-section snap-section"
         >
 
           <h2>
@@ -538,7 +534,7 @@
         <!-- H2 4 -->
         <section
           id="aparecer-sostenible"
-          class="article-section"
+          class="article-section snap-section"
         >
 
           <h2>
@@ -623,7 +619,7 @@
         <!-- H2 5 -->
         <section
           id="si-sigue-sin-aparecer"
-          class="article-section"
+          class="article-section snap-section"
         >
 
           <h2>
@@ -668,7 +664,7 @@
         <!-- H2 6 -->
         <section
           id="resumen"
-          class="article-section"
+          class="article-section snap-section"
         >
 
           <h2>
@@ -781,12 +777,14 @@
 
       </aside>
 
+      </div>
+
     </div>
 
     <!-- CTA -->
     <section
       id="contacto"
-      class="cta-section"
+      class="cta-section snap-section"
     >
 
       <h2>
