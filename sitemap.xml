@@ -1,44 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://frutodigital.com/</loc>
-    <lastmod>2026-12-03T16:54:48+00:00</lastmod>
-  </url>
-  <url>
-    <loc>https://frutodigital.com/servicios/landing-page/</loc>
-    <lastmod>2026-12-03T16:54:48+00:00</lastmod>
   </url>
   <url>
     <loc>https://frutodigital.com/servicios/web-corporativa/</loc>
-    <lastmod>2026-11-05T16:35:31+00:00</lastmod>
-  </url>
-  <url>
-    <loc>https://frutodigital.com/servicios/catalogo-digital/</loc>
-    <lastmod>2026-11-05T16:35:31+00:00</lastmod>
   </url>
   <url>
     <loc>https://frutodigital.com/servicios/auditoria-seo/</loc>
-    <lastmod>2026-11-05T16:35:31+00:00</lastmod>
   </url>
   <url>
     <loc>https://frutodigital.com/blog/</loc>
-    <lastmod>2026-11-05T16:35:31+00:00</lastmod>
-  </url>
-  <url>
-    <loc>https://frutodigital.com/faq/</loc>
-    <lastmod>2026-12-03T16:54:48+00:00</lastmod>
-  </url>
-  <url>
-    <loc>https://frutodigital.com/blog/articulos/mi-pagina-web-no-aparece-en-google/</loc>
-    <lastmod>2026-09-29T00:00:00+00:00</lastmod>
-  </url>
-  <url>
-    <loc>https://frutodigital.com/blog/articulos/cuanto-cuesta-una-pagina-web/</loc>
-    <lastmod>2026-10-21T03:00:00+00:00</lastmod>
-  </url>
-  <url>
-    <loc>https://frutodigital.com/blog/articulos/guia-dominio-hosting-google/</loc>
-    <lastmod>2026-12-07T03:00:00+00:00</lastmod>
   </url>
 </urlset>
