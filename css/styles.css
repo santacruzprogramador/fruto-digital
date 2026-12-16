@@ -384,6 +384,10 @@ a.whatsapp-cta:focus-visible {
   text-align: justify;
 }
 
+.service-description strong {
+  color: #86c9b0;
+}
+
 /* Botones */
 .service-button {
   display: inline-flex;
